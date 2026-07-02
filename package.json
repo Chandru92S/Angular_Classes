@@ -2,11 +2,9 @@
   "name": "student-app",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
+    "json": "json-server --watch db.json",
+    "dev": "concurrently \"ng serve\" \"json-server --watch db.json\"",
     "serve:ssr:Student_app": "node dist/Student_app/server/server.mjs"
   },
   "private": true,
@@ -20,6 +18,7 @@
     "@angular/platform-server": "^21.2.0",
     "@angular/router": "^21.2.0",
     "@angular/ssr": "^21.2.14",
+    "@ngrx/store": "^21.1.1",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

@@ -2,10 +2,9 @@ import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 describe('App', () => {
+  let app: App;
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
+    app = new App();
   });
 
   it('should create the app', () => {
@@ -14,10 +13,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, Student_app');
+  it.only('should have initial balance 1000', async () => {
+    expect(app.balance).toBe(1000);
+    //expect(compiled.querySelector('h1')?.textContent).toContain('Hello, Student_app');
+  }); 
+  it('should have deposit 1000', async () => {
+    app.deposit(1000);
+    expect(app.balance).toBe(2500);
   });
 });

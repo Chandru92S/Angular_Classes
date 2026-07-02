@@ -1,0 +1,17 @@
+<form #loginForm="ngForm" (ngSubmit)="login()">
+<input type="text" [(ngModel)]="username" required #uname="ngModel"> <br>
+
+@if(uname.invalid && uname.touched){
+    <p>Username is required.</p>
+}
+<br>
+
+<input type="password" [(ngModel)]="password" minlength="4" #pwd="ngModel"> <br>
+
+@if(pwd.invalid && pwd.touched){
+    <p>Password must be 4 characters.</p>
+}
+
+<button type="submit" [disabled]="loginForm.invalid" >Login</button>
+
+</form>

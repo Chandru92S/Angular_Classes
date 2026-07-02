@@ -1,15 +1,12 @@
+<label>ID</label>
+<input [value]="student().id" (input)="student.set({ ...student(), id: $any($event.target).value })" />
+<br><br>
+<label>Name</label>
+<input [value]="student().name" (input)="student.set({ ...student(), name: $any($event.target).value })" />
+<br><br>
+<label>Email</label>
+<input [value]="student().email" (input)="student.set({ ...student(), email: $any($event.target).value })" />
+<br><br>
+<button (click)="save()">Save</button>
 
-
-<app-account [balance]="balance"></app-account>
-
-
-<hr>
-
-<app-transaction (balanceChange)="updateBalance($event)"></app-transaction>
-
-
-
-<p [ngClass]="balance > 0 ? 'active' : 'inactive'">Balance: {{balance}}</p>
-
-<p [ngStyle]="{'color': balance > 0 ? 'green' : 'red'}">Balance: {{balance}}</p>
-
+<pre>{{ student() | json }}</pre>
